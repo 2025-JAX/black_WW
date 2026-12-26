@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLACK | Men’s Winter Jackets, Puffers, Parkas & Hoodies</title>
+  <meta name="author" content="Jax Rami" />
+  <meta name="description" content="Shop BLACK men’s winterwear: puffer jackets, down parkas, bombers, heavyweight hoodies and sweatshirts in sizes S to XL." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#050505" />
+  <link rel="canonical" href="https://blackwinterwear.com/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="BLACK — OWN THE COLD. OWN THE NIGHT." />
+  <meta property="og:description" content="Premium men's winterwear and streetwear. Spatial Fashion Journey." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://blackwinterwear.com/assets/images/hero-poster.jpg" />
+  <meta property="og:url" content="https://blackwinterwear.com/" />
+  <meta property="og:site_name" content="BLACK" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://blackwinterwear.com/#org", "name": "BLACK", "url": "https://blackwinterwear.com/", "slogan": "Own the cold. Own the night.", "founder": {"@type": "Person", "name": "Jax Rami"}}, {"@type": "WebSite", "url": "https://blackwinterwear.com/", "name": "BLACK", "publisher": {"@id": "https://blackwinterwear.com/#org"}}, {"@type": "ItemList", "name": "BLACK winter collection", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BLACK Quilted Down Puffer"}, {"@type": "ListItem", "position": 2, "name": "BLACK Gloss Hooded Puffer"}, {"@type": "ListItem", "position": 3, "name": "BLACK Structured Winter Bomber"}, {"@type": "ListItem", "position": 4, "name": "BLACK Architectural Down Parka"}, {"@type": "ListItem", "position": 5, "name": "BLACK Oversized Charcoal Hoodie"}, {"@type": "ListItem", "position": 6, "name": "BLACK Heavyweight Crewneck Sweatshirt"}, {"@type": "ListItem", "position": 7, "name": "BLACK Night Expedition Parka"}]}, {"@type": "VideoObject", "name": "BLACK brand film", "description": "A BLACK winter jacket forms out of snow and fabric.", "thumbnailUrl": "https://blackwinterwear.com/assets/images/film-poster.jpg", "contentUrl": "https://blackwinterwear.com/assets/videos/brand-film.mp4", "uploadDate": "2026-12-25", "duration": "PT10S"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who is the founder of BLACK?", "acceptedAnswer": {"@type": "Answer", "text": "BLACK was founded by Jax Rami."}}, {"@type": "Question", "name": "What does BLACK sell?", "acceptedAnswer": {"@type": "Answer", "text": "BLACK is a men’s winterwear and streetwear label. The collection covers jackets, hoodies, sweatshirts and winter essentials."}}, {"@type": "Question", "name": "Which jackets are in the collection?", "acceptedAnswer": {"@type": "Answer", "text": "The Quilted Down Puffer, Gloss Hooded Puffer, Structured Winter Bomber and Architectural Down Parka."}}, {"@type": "Question", "name": "Which BLACK jacket is the longest?", "acceptedAnswer": {"@type": "Answer", "text": "The Night Expedition Parka is a full-length insulated parka, listed under Winter Essentials. The Architectural Down Parka is an extended matte-black down parka."}}, {"@type": "Question", "name": "What sizes are listed?", "acceptedAnswer": {"@type": "Answer", "text": "Styles are currently listed in S, M, L and XL."}}]}]}</script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/spatial.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+</head>
+<body>
+  <!-- Custom Cursor & Film Grain -->
+  <div id="custom-cursor" class="custom-cursor" aria-hidden="true"></div>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Three.js Spatial Atmosphere -->
+  <canvas id="spatial-bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- 01. Cinematic Brand Intro -->
+  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-label="Brand Introduction">
+    <div class="intro-silver-light"></div>
+    <div class="intro-logo-wrap">
+      <div class="intro-logo">BLACK</div>
+      <div class="intro-tagline">OWN THE COLD. OWN THE NIGHT.</div>
+    </div>
+    <button id="skip-intro-btn" class="skip-intro-btn">SKIP INTRO →</button>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <a href="#hero" class="brand-wordmark">BLACK</a>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="#dimensional" class="nav-link">SPATIAL</a>
+      <a href="#tunnel" class="nav-link">TUNNEL</a>
+      <a href="#categories" class="nav-link">COLLECTIONS</a>
+      <a href="#collection" class="nav-link">SHOP</a>
+    </nav>
+    <div class="header-actions">
+      <button id="bag-trigger" class="bag-trigger" aria-label="Open shopping bag">
+        BAG <span id="bag-count" class="bag-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 02. Full-Screen Fashion-Film Hero -->
+    <section id="hero" class="scene-hero">
+      <div class="hero-media-stage">
+        <video id="hero-video" class="hero-film-frame hero-film-video" muted loop playsinline autoplay preload="auto"
+          poster="assets/images/hero-poster.jpg" aria-label="BLACK campaign: model walking and putting on the winter jacket">
+          <source src="assets/videos/hero.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-vignette"></div>
+      </div>
+      <div class="hero-content">
+        <span class="eyebrow eyebrow-lime">WINTER CAMPAIGN // 01</span>
+        <h1 class="hero-title">BLACK</h1>
+        <p class="hero-statement">
+          WINTER IS NOT A LIMIT.<br />
+          IT IS AN ATTITUDE.
+        </p>
+        <div class="hero-actions">
+          <a href="#collection" class="btn-magnetic btn-lime">EXPLORE COLLECTION</a>
+          <a href="#dimensional" class="btn-magnetic">ENTER SPATIAL JOURNEY</a>
+        </div>
+      </div>
+      <div class="hero-scroll-cue" aria-hidden="true">
+        <span>SCROLL</span>
+        <div class="hero-scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- 03. 3D Spatial Transition -->
+    <section id="dimensional" class="scene-dimensional">
+      <div class="dimensional-header">
+        <span class="eyebrow eyebrow-lime">SCENE 02 // DIMENSIONAL TRANSITION</span>
+        <h2 class="dimensional-heading">ARCHITECTURAL SILHOUETTES IN MOTION</h2>
+      </div>
+      <div class="dimensional-stage">
+        <div class="arch-panel" data-cursor="view">
+          <img src="assets/images/Screenshot_2026-12-25_193028.webp" alt="BLACK Gloss Hooded Puffer" loading="lazy" />
+          <div class="arch-panel-meta">
+            <span class="arch-panel-title">01 / GLOSS PUFFER</span>
+            <span class="eyebrow eyebrow-lime">OUTERWEAR</span>
+          </div>
+        </div>
+        <div class="arch-panel" data-cursor="view">
+          <img src="assets/images/Screenshot_2026-12-25_193339.webp" alt="BLACK Architectural Down Parka" loading="lazy" />
+          <div class="arch-panel-meta">
+            <span class="arch-panel-title">02 / ARCHITECTURAL PARKA</span>
+            <span class="eyebrow eyebrow-lime">COLD SYSTEM</span>
+          </div>
+        </div>
+        <div class="arch-panel" data-cursor="view">
+          <img src="assets/images/Screenshot_2026-12-25_193053.webp" alt="BLACK Structured Winter Bomber" loading="lazy" />
+          <div class="arch-panel-meta">
+            <span class="arch-panel-title">03 / STRUCTURED BOMBER</span>
+            <span class="eyebrow eyebrow-lime">TAILORED</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Floating Editorial Image Tunnel -->
+    <section id="tunnel" class="scene-tunnel">
+      <div class="tunnel-intro">
+        <span class="eyebrow eyebrow-lime">SCENE 03 // THE FASHION TUNNEL</span>
+        <h2 class="dimensional-heading">DEPTH &amp; ATMOSPHERE</h2>
+      </div>
+      <div class="tunnel-corridor">
+        <div class="tunnel-frame tunnel-frame--1">
+          <img src="assets/images/Screenshot_2026-12-25_193200.webp" alt="Model walking in fog wearing BLACK long parka" loading="lazy" />
+        </div>
+        <div class="tunnel-frame tunnel-frame--2">
+          <img src="assets/images/Screenshot_2026-12-25_193445.webp" alt="BLACK editorial quilted chamber installation" loading="lazy" />
+        </div>
+        <div class="tunnel-frame tunnel-frame--3">
+          <img src="assets/images/Screenshot_2026-12-25_193002.webp" alt="BLACK Heavyweight Crewneck Sweatshirt" loading="lazy" />
+        </div>
+        <div class="tunnel-frame tunnel-frame--4">
+          <img src="assets/images/Screenshot_2026-12-25_193546.webp" alt="BLACK Oversized Charcoal Hoodie" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Brand Statement -->
+    <section class="scene-statement">
+      <div class="statement-bg">
+        <img src="assets/images/Screenshot_2026-12-25_193200.webp" alt="BLACK Winter Campaign" loading="lazy" />
+      </div>
+      <div class="statement-inner">
+        <h2 class="statement-display">NOT MADE TO BLEND IN.</h2>
+        <p class="statement-sub">OWN THE COLD. OWN THE NIGHT.</p>
+      </div>
+    </section>
+
+    <!-- 06. Signature Jacket Handoff Campaign -->
+    <section class="scene-handoff">
+      <div class="handoff-media">
+        <img src="assets/images/Screenshot_2026-12-25_193445.webp" alt="BLACK Signature Jacket Campaign" loading="lazy" />
+      </div>
+      <div class="handoff-overlay">
+        <span class="eyebrow eyebrow-lime">SIGNATURE CAMPAIGN</span>
+        <h2 class="handoff-title">ONE JACKET.<br />TWO ATTITUDES.</h2>
+        <a href="#collection" class="btn-magnetic btn-lime">DISCOVER THE JACKET</a>
+      </div>
+    </section>
+
+    <!-- 07. Collection Transformation & Product-Detail Cinematic Scene -->
+    <section class="scene-transformation">
+      <div class="transform-visual">
+        <div class="transform-core">
+          <img src="assets/images/Screenshot_2026-12-25_192925.webp" alt="BLACK Quilted Puffer Core" loading="lazy" />
+        </div>
+        <div class="detail-satellite detail-satellite--zip">
+          <img src="assets/images/Screenshot_2026-12-25_193130.webp" alt="Matte black zipper and quilted nylon detail" loading="lazy" />
+          <span class="detail-satellite-label">HARDWARE</span>
+        </div>
+        <div class="detail-satellite detail-satellite--knit">
+          <img src="assets/images/Screenshot_2026-12-25_193232.webp" alt="Heavy-gauge black knit fabric detail" loading="lazy" />
+          <span class="detail-satellite-label">WEAVE</span>
+        </div>
+        <div class="detail-satellite detail-satellite--fleece">
+          <img src="assets/images/Screenshot_2026-12-25_193407.webp" alt="Brushed heavyweight fleece interior detail" loading="lazy" />
+          <span class="detail-satellite-label">FLEECE</span>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow eyebrow-lime">SCENE 04 // MATERIALITY</span>
+        <h2 class="dimensional-heading">ENGINEERED FOR SUB-ZERO</h2>
+        <p style="color: var(--silver); margin: 1.5rem 0 2rem; max-width: 460px;">
+          Every seam, metallic zipper, and heavyweight fleece layer is built to hold structure in extreme winter conditions.
+        </p>
+        <a href="#collection" class="btn-magnetic">SHOP THE COLLECTION</a>
+      </div>
+    </section>
+
+    <!-- 08. Interactive Category Discovery -->
+    <section id="categories" class="scene-categories">
+      <span class="eyebrow eyebrow-lime">COLLECTIONS</span>
+      <h2 class="dimensional-heading">FOUR PILLARS OF WINTER</h2>
+      <div id="categories-grid" class="categories-grid"></div>
+    </section>
+
+    <!-- 09. Premium Collection Showcase -->
+    <section id="collection" class="scene-collection">
+      <div class="collection-topbar">
+        <div>
+          <span class="eyebrow eyebrow-lime">E-COMMERCE</span>
+          <h2 class="dimensional-heading">THE WINTER ARCHIVE</h2>
+        </div>
+        <div class="filter-tabs" role="tablist" aria-label="Product Categories">
+          <button class="filter-tab is-active" data-filter="all">ALL</button>
+          <button class="filter-tab" data-filter="jackets">JACKETS</button>
+          <button class="filter-tab" data-filter="hoodies">HOODIES</button>
+          <button class="filter-tab" data-filter="sweatshirts">SWEATSHIRTS</button>
+          <button class="filter-tab" data-filter="winter-essentials">WINTER ESSENTIALS</button>
+        </div>
+      </div>
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+
+    <!-- 10. Brand film, played by scrolling -->
+    <section id="film" class="film-scroll" data-frames="240" aria-label="BLACK brand film: a winter jacket forms out of snow and fabric">
+      <div class="film-pin">
+        <canvas id="film-canvas" width="1280" height="720" role="img" aria-label="Animated BLACK winter jacket reveal"></canvas>
+        <p class="film-cap" style="--a:.02;--b:.26">It starts with snow.</p>
+        <p class="film-cap" style="--a:.32;--b:.54">Then it takes shape.</p>
+        <p class="film-cap" style="--a:.58;--b:.76">Then you wear it.</p>
+      </div>
+    </section>
+
+    <section id="faq" class="scene-faq">
+      <h2 class="dimensional-heading">QUESTIONS, ANSWERED</h2>
+      <details><summary>What does BLACK sell?</summary><p>BLACK is a men’s winterwear and streetwear label. The collection covers jackets, hoodies, sweatshirts and winter essentials.</p></details>
+      <details><summary>Which jackets are in the collection?</summary><p>The Quilted Down Puffer, Gloss Hooded Puffer, Structured Winter Bomber and Architectural Down Parka.</p></details>
+      <details><summary>Which BLACK jacket is the longest?</summary><p>The Night Expedition Parka is a full-length insulated parka, listed under Winter Essentials. The Architectural Down Parka is an extended matte-black down parka.</p></details>
+      <details><summary>Who is the founder of BLACK?</summary><p>BLACK was founded by Jax Rami.</p></details>
+      <details><summary>What sizes are listed?</summary><p>Styles are currently listed in S, M, L and XL.</p></details>
+    </section>
+  </main>
+
+  <!-- 12. Newsletter & Premium Editorial Footer -->
+  <footer class="site-footer">
+    <div class="footer-reel" aria-hidden="true"><div class="footer-track"><img src="assets/images/Screenshot_2026-12-25_193028.webp" alt="" loading="lazy" /><img src="assets/images/Screenshot_2026-12-25_193200.webp" alt="" loading="lazy" /><img src="assets/images/Screenshot_2026-12-25_193546.webp" alt="" loading="lazy" /><img src="assets/images/Screenshot_2026-12-25_193315.webp" alt="" loading="lazy" /><img src="assets/images/Screenshot_2026-12-25_193002.webp" alt="" loading="lazy" /><img src="assets/images/Screenshot_2026-12-25_193339.webp" alt="" loading="lazy" /><img src="assets/images/Screenshot_2026-12-25_193445.webp" alt="" loading="lazy" /><img src="assets/images/Screenshot_2026-12-25_193028.webp" alt="" loading="lazy" /><img src="assets/images/Screenshot_2026-12-25_193200.webp" alt="" loading="lazy" /><img src="assets/images/Screenshot_2026-12-25_193546.webp" alt="" loading="lazy" /><img src="assets/images/Screenshot_2026-12-25_193315.webp" alt="" loading="lazy" /><img src="assets/images/Screenshot_2026-12-25_193002.webp" alt="" loading="lazy" /><img src="assets/images/Screenshot_2026-12-25_193339.webp" alt="" loading="lazy" /><img src="assets/images/Screenshot_2026-12-25_193445.webp" alt="" loading="lazy" /></div></div>
+    <p class="footer-line">Own the cold.<br />Own the night.</p>
+    <p class="footer-founder">Founded by <strong>Jax Rami</strong></p>
+    <div class="footer-top">
+      <div>
+        <span class="eyebrow eyebrow-lime">PRIVATE ACCESS</span>
+        <h3 style="font-family: var(--font-editorial); font-size: 1.25rem; margin-top: 0.75rem;">
+          JOIN THE NIGHT DISPATCH
+        </h3>
+        <form id="newsletter-form" class="newsletter-form">
+          <input type="email" placeholder="ENTER YOUR EMAIL" required aria-label="Email address" />
+          <button type="submit" class="eyebrow eyebrow-lime">JOIN →</button>
+        </form>
+      </div>
+      <div>
+        <span class="eyebrow">COLLECTIONS</span>
+        <ul style="list-style: none; margin-top: 1rem; display: flex; flex-direction: column; gap: 0.6rem; color: var(--silver); font-size: 0.85rem;">
+          <li><a href="#collection">Jackets</a></li>
+          <li><a href="#collection">Hoodies</a></li>
+          <li><a href="#collection">Sweatshirts</a></li>
+          <li><a href="#collection">Winter Essentials</a></li>
+        </ul>
+      </div>
+      <div>
+        <span class="eyebrow">BRAND</span>
+        <ul style="list-style: none; margin-top: 1rem; display: flex; flex-direction: column; gap: 0.6rem; color: var(--silver); font-size: 0.85rem;">
+          <li><a href="#film">Brand Film</a></li>
+          <li><a href="#dimensional">Spatial Journey</a></li>
+          <li><a href="#tunnel">Editorial Tunnel</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-wordmark" aria-hidden="true">BLACK</div>
+
+    <div class="footer-bottom">
+      <span>© BLACK WINTERWEAR</span>
+      <a href="#hero">BACK TO TOP ↑</a>
+      <span>MEN’S WINTERWEAR</span>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div id="pdp-modal" class="pdp-modal" role="dialog" aria-modal="true" aria-label="Product Details">
+    <div class="pdp-dialog">
+      <button id="pdp-close" class="pdp-close" aria-label="Close product details">✕</button>
+      <div class="pdp-gallery">
+        <img id="pdp-main-img" class="pdp-main-img" src="" alt="" />
+        <div id="pdp-thumbs" class="pdp-thumbs"></div>
+      </div>
+      <div class="pdp-info">
+        <span class="eyebrow eyebrow-lime">BLACK ARCHIVE</span>
+        <h2 id="pdp-title" class="product-title" style="font-size: 1.75rem;"></h2>
+        <p id="pdp-price" class="product-price" style="font-size: 1rem;"></p>
+        <p id="pdp-desc" style="color: var(--silver); font-size: 0.9rem;"></p>
+        <div>
+          <span class="eyebrow" style="display: block; margin-bottom: 0.5rem;">SELECT SIZE</span>
+          <div id="pdp-sizes" class="size-grid"></div>
+        </div>
+        <div>
+          <span class="eyebrow" style="display: block; margin-bottom: 0.5rem;">QUANTITY</span>
+          <div class="cart-qty">
+            <button id="pdp-qty-minus" aria-label="Decrease quantity">-</button>
+            <span id="pdp-qty">1</span>
+            <button id="pdp-qty-plus" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+        <div>
+          <span class="eyebrow" style="display: block; margin-bottom: 0.35rem;">FABRIC &amp; CARE</span>
+          <p id="pdp-fabric" style="color: var(--text-muted); font-size: 0.8rem;"></p>
+        </div>
+        <button id="pdp-add-btn" class="btn-magnetic btn-lime" style="justify-content: center; margin-top: auto;">
+          ADD TO BAG
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Shopping Bag">
+    <div class="cart-header">
+      <span class="eyebrow eyebrow-lime">YOUR BAG</span>
+      <button id="cart-close" aria-label="Close shopping bag">✕</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div style="display: flex; justify-content: space-between; font-family: var(--font-editorial); font-size: 0.85rem;">
+        <span>SUBTOTAL</span>
+        <span id="cart-subtotal">$0.00</span>
+      </div>
+      <button class="btn-magnetic btn-lime" style="justify-content: center; width: 100%;" onclick="alert('Checkout integration ready for your store backend.')">
+        PROCEED TO CHECKOUT
+      </button>
+    </div>
+  </aside>
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script>
+// === data.js ===
+// Product, Category, and Media Data for BLACK
+// Note: Prices, sizes, and fabric specifications are marked as placeholders
+// where not provided in the brand brief. Replace with your actual SKU data.
+
+const CATEGORIES = [
+  {
+    id: 'jackets',
+    name: 'JACKETS',
+    subtitle: 'Architectural Outerwear',
+    image: 'assets/images/Screenshot_2026-12-25_192925.webp',
+    secondaryImage: 'assets/images/Screenshot_2026-12-25_193339.webp',
+  },
+  {
+    id: 'hoodies',
+    name: 'HOODIES',
+    subtitle: 'Heavyweight Streetwear',
+    image: 'assets/images/Screenshot_2026-12-25_193546.webp',
+    secondaryImage: 'assets/images/Screenshot_2026-12-25_193407.webp',
+  },
+  {
+    id: 'sweatshirts',
+    name: 'SWEATSHIRTS',
+    subtitle: 'Minimalist Fleece',
+    image: 'assets/images/Screenshot_2026-12-25_193002.webp',
+    secondaryImage: 'assets/images/Screenshot_2026-12-25_193232.webp',
+  },
+  {
+    id: 'winter-essentials',
+    name: 'WINTER ESSENTIALS',
+    subtitle: 'Cold-Weather Systems',
+    image: 'assets/images/Screenshot_2026-12-25_193315.webp',
+    secondaryImage: 'assets/images/Screenshot_2026-12-25_193200.webp',
+  },
+];
+
+const PRODUCTS = [
+  {
+    id: 'black-puffer-01',
+    name: 'BLACK Quilted Down Puffer',
+    category: 'jackets',
+    categoryLabel: 'JACKETS',
+    price: null,
+    priceDisplay: '[PLACEHOLDER — SET PRICE]',
+    sizes: ['S', 'M', 'L', 'XL'],
+    sizesNote: '[PLACEHOLDER — CONFIRM SIZES]',
+    description:
+      'High-gloss quilted winter puffer jacket with storm-ready silhouette and metallic hardware.',
+    fabric: '[PLACEHOLDER — SET FABRIC & CARE SPECS]',
+    images: [
+      'assets/images/Screenshot_2026-12-25_192925.webp',
+      'assets/images/Screenshot_2026-12-25_193130.webp',
+    ],
+  },
+  {
+    id: 'black-hooded-puffer-02',
+    name: 'BLACK Gloss Hooded Puffer',
+    category: 'jackets',
+    categoryLabel: 'JACKETS',
+    price: null,
+    priceDisplay: '[PLACEHOLDER — SET PRICE]',
+    sizes: ['S', 'M', 'L', 'XL'],
+    sizesNote: '[PLACEHOLDER — CONFIRM SIZES]',
+    description:
+      'Insulated hooded puffer engineered for sub-zero nights with tonal hardware.',
+    fabric: '[PLACEHOLDER — SET FABRIC & CARE SPECS]',
+    images: [
+      'assets/images/Screenshot_2026-12-25_193028.webp',
+      'assets/images/Screenshot_2026-12-25_193130.webp',
+    ],
+  },
+  {
+    id: 'black-espresso-bomber-03',
+    name: 'BLACK Structured Winter Bomber',
+    category: 'jackets',
+    categoryLabel: 'JACKETS',
+    price: null,
+    priceDisplay: '[PLACEHOLDER — SET PRICE]',
+    sizes: ['S', 'M', 'L', 'XL'],
+    sizesNote: '[PLACEHOLDER — CONFIRM SIZES]',
+    description:
+      'Clean-lined winter bomber with high collar, dual flap pockets, and ribbed cuffs.',
+    fabric: '[PLACEHOLDER — SET FABRIC & CARE SPECS]',
+    images: [
+      'assets/images/Screenshot_2026-12-25_193053.webp',
+      'assets/images/Screenshot_2026-12-25_193232.webp',
+    ],
+  },
+  {
+    id: 'black-architectural-parka-04',
+    name: 'BLACK Architectural Down Parka',
+    category: 'jackets',
+    categoryLabel: 'JACKETS',
+    price: null,
+    priceDisplay: '[PLACEHOLDER — SET PRICE]',
+    sizes: ['S', 'M', 'L', 'XL'],
+    sizesNote: '[PLACEHOLDER — CONFIRM SIZES]',
+    description:
+      'Extended matte-black down parka with sculpted hood and layered storm placket.',
+    fabric: '[PLACEHOLDER — SET FABRIC & CARE SPECS]',
+    images: [
+      'assets/images/Screenshot_2026-12-25_193339.webp',
+      'assets/images/Screenshot_2026-12-25_193200.webp',
+    ],
+  },
+  {
+    id: 'black-charcoal-hoodie-05',
+    name: 'BLACK Oversized Charcoal Hoodie',
+    category: 'hoodies',
+    categoryLabel: 'HOODIES',
+    price: null,
+    priceDisplay: '[PLACEHOLDER — SET PRICE]',
+    sizes: ['S', 'M', 'L', 'XL'],
+    sizesNote: '[PLACEHOLDER — CONFIRM SIZES]',
+    description:
+      'Drop-shoulder heavyweight hoodie in washed charcoal with structured double-lined hood.',
+    fabric: '[PLACEHOLDER — SET FABRIC & CARE SPECS]',
+    images: [
+      'assets/images/Screenshot_2026-12-25_193546.webp',
+      'assets/images/Screenshot_2026-12-25_193407.webp',
+    ],
+  },
+  {
+    id: 'black-crewneck-sweatshirt-06',
+    name: 'BLACK Heavyweight Crewneck Sweatshirt',
+    category: 'sweatshirts',
+    categoryLabel: 'SWEATSHIRTS',
+    price: null,
+    priceDisplay: '[PLACEHOLDER — SET PRICE]',
+    sizes: ['S', 'M', 'L', 'XL'],
+    sizesNote: '[PLACEHOLDER — CONFIRM SIZES]',
+    description:
+      'Boxy-fit crewneck sweatshirt in deep washed black with minimal chest branding.',
+    fabric: '[PLACEHOLDER — SET FABRIC & CARE SPECS]',
+    images: [
+      'assets/images/Screenshot_2026-12-25_193002.webp',
+      'assets/images/Screenshot_2026-12-25_193232.webp',
+    ],
+  },
+  {
+    id: 'black-expedition-parka-07',
+    name: 'BLACK Night Expedition Parka',
+    category: 'winter-essentials',
+    categoryLabel: 'WINTER ESSENTIALS',
+    price: null,
+    priceDisplay: '[PLACEHOLDER — SET PRICE]',
+    sizes: ['S', 'M', 'L', 'XL'],
+    sizesNote: '[PLACEHOLDER — CONFIRM SIZES]',
+    description:
+      'Full-length insulated winter parka built for extreme cold and nocturnal street utility.',
+    fabric: '[PLACEHOLDER — SET FABRIC & CARE SPECS]',
+    images: [
+      'assets/images/Screenshot_2026-12-25_193315.webp',
+      'assets/images/Screenshot_2026-12-25_193445.webp',
+    ],
+  },
+];
+
+// === cart.js ===
+class CartManager {
+  constructor(onUpdate) {
+    this.storageKey = 'black_winterwear_cart_v1';
+    this.items = this.load();
+    this.onUpdate = onUpdate;
+  }
+
+  load() {
+    try {
+      const raw = localStorage.getItem(this.storageKey);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  save() {
+    try {
+      localStorage.setItem(this.storageKey, JSON.stringify(this.items));
+    } catch {
+      // ignore storage errors
+    }
+    if (this.onUpdate) this.onUpdate(this.items);
+  }
+
+  addItem(product, size = 'L', qty = 1) {
+    const existing = this.items.find(
+      (item) => item.id === product.id && item.size === size
+    );
+    if (existing) {
+      existing.qty += qty;
+    } else {
+      this.items.push({
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        priceDisplay: product.priceDisplay,
+        image: product.images[0],
+        size,
+        qty,
+      });
+    }
+    this.save();
+  }
+
+  updateQty(id, size, delta) {
+    const item = this.items.find((i) => i.id === id && i.size === size);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) {
+      this.removeItem(id, size);
+    } else {
+      this.save();
+    }
+  }
+
+  removeItem(id, size) {
+    this.items = this.items.filter((i) => !(i.id === id && i.size === size));
+    this.save();
+  }
+
+  getTotalCount() {
+    return this.items.reduce((sum, item) => sum + item.qty, 0);
+  }
+
+  getSubtotal() {
+    const hasAllPrices = this.items.every((i) => typeof i.price === 'number');
+    if (!hasAllPrices || this.items.length === 0) {
+      return this.items.length === 0 ? '$0.00' : '[PLACEHOLDER — SET PRICES]';
+    }
+    const total = this.items.reduce((sum, i) => sum + i.price * i.qty, 0);
+    return `$${total.toFixed(2)}`;
+  }
+}
+
+// === cursor.js ===
+function initCustomCursor() {
+  if (window.matchMedia('(pointer: coarse)').matches) return;
+
+  const cursor = document.getElementById('custom-cursor');
+  if (!cursor) return;
+
+  document.body.classList.add('has-custom-cursor');
+
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+  let curX = mouseX;
+  let curY = mouseY;
+
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursor.classList.add('is-visible');
+  });
+
+  window.addEventListener('mouseleave', () => {
+    cursor.classList.remove('is-visible');
+  });
+
+  function render() {
+    curX += (mouseX - curX) * 0.18;
+    curY += (mouseY - curY) * 0.18;
+    cursor.style.left = `${curX}px`;
+    cursor.style.top = `${curY}px`;
+    requestAnimationFrame(render);
+  }
+  render();
+
+  document.addEventListener('mouseover', (e) => {
+    const target = e.target.closest('a, button, [data-cursor]');
+    if (!target) {
+      cursor.classList.remove('is-hover', 'is-view');
+      cursor.textContent = '';
+      return;
+    }
+    const mode = target.getAttribute('data-cursor');
+    if (mode === 'view') {
+      cursor.classList.add('is-view');
+      cursor.textContent = 'VIEW';
+    } else {
+      cursor.classList.add('is-hover');
+      cursor.textContent = '';
+    }
+  });
+
+  // Magnetic buttons
+  document.querySelectorAll('.btn-magnetic').forEach((btn) => {
+    btn.addEventListener('mousemove', (e) => {
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      btn.style.transform = `translate(${x * 0.18}px, ${y * 0.18}px)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = 'translate(0, 0)';
+    });
+  });
+}
+
+// === spatial.js ===
+function initSpatialExperience() {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  initIntroSequence(prefersReduced);
+  if (!prefersReduced) {
+    initThreeAtmosphere();
+    initScrollChoreography();
+  }
+}
+
+function initIntroSequence(prefersReduced) {
+  const overlay = document.getElementById('intro-overlay');
+  const skipBtn = document.getElementById('skip-intro-btn');
+  const light = document.querySelector('.intro-silver-light');
+  const logoWrap = document.querySelector('.intro-logo-wrap');
+
+  if (!overlay) return;
+
+  const finishIntro = () => {
+    overlay.classList.add('is-hidden');
+  };
+
+  if (skipBtn) {
+    skipBtn.addEventListener('click', finishIntro);
+  }
+
+  if (prefersReduced || typeof gsap === 'undefined') {
+    setTimeout(finishIntro, 400);
+    return;
+  }
+
+  const tl = gsap.timeline({
+    onComplete: finishIntro,
+  });
+
+  tl.to(light, {
+    opacity: 1,
+    scale: 1.4,
+    duration: 0.9,
+    ease: 'power2.out',
+  })
+    .to(
+      logoWrap,
+      {
+        opacity: 1,
+        scale: 1,
+        z: 0,
+        duration: 1.1,
+        ease: 'power3.out',
+      },
+      '-=0.5'
+    )
+    .to(logoWrap, {
+      scale: 2.2,
+      z: 350,
+      opacity: 0,
+      duration: 0.85,
+      delay: 0.55,
+      ease: 'power3.in',
+    })
+    .to(
+      light,
+      {
+        opacity: 0,
+        scale: 3,
+        duration: 0.7,
+      },
+      '<'
+    );
+}
+
+function initThreeAtmosphere() {
+  if (typeof THREE === 'undefined') return;
+  const canvas = document.getElementById('spatial-bg-canvas');
+  if (!canvas) return;
+
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(
+    60,
+    window.innerWidth / window.innerHeight,
+    0.1,
+    1000
+  );
+  camera.position.z = 5;
+
+  const count = window.innerWidth < 768 ? 140 : 320;
+  const geometry = new THREE.BufferGeometry();
+  const positions = new Float32Array(count * 3);
+
+  for (let i = 0; i < count; i++) {
+    positions[i * 3] = (Math.random() - 0.5) * 18;
+    positions[i * 3 + 1] = (Math.random() - 0.5) * 14;
+    positions[i * 3 + 2] = (Math.random() - 0.5) * 12;
+  }
+
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  const material = new THREE.PointsMaterial({
+    color: 0xc8ccd4,
+    size: 0.035,
+    transparent: true,
+    opacity: 0.45,
+  });
+
+  const particles = new THREE.Points(geometry, material);
+  scene.add(particles);
+
+  let scrollY = window.scrollY;
+  window.addEventListener(
+    'scroll',
+    () => {
+      scrollY = window.scrollY;
+    },
+    { passive: true }
+  );
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  function animate() {
+    requestAnimationFrame(animate);
+    particles.rotation.y += 0.0006;
+    particles.rotation.x = scrollY * 0.00018;
+    camera.position.z = 5 - Math.sin(scrollY * 0.0008) * 1.1;
+    renderer.render(scene, camera);
+  }
+  animate();
+}
+
+function initScrollChoreography() {
+  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Scene 3: Dimensional Transition Panels
+  gsap.utils.toArray('.arch-panel').forEach((panel, i) => {
+    const dir = i === 0 ? -1 : i === 2 ? 1 : 0;
+    gsap.fromTo(
+      panel,
+      {
+        rotateY: dir * 18,
+        y: 80 + i * 30,
+        opacity: 0.35,
+      },
+      {
+        rotateY: dir * -8,
+        y: -40,
+        opacity: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.scene-dimensional',
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+        },
+      }
+    );
+  });
+
+  // Scene 4: Fashion Tunnel Depth
+  gsap.utils.toArray('.tunnel-frame').forEach((frame, i) => {
+    const depth = (i % 2 === 0 ? 1 : -1) * 60;
+    gsap.fromTo(
+      frame,
+      { y: 90, scale: 0.9, rotateX: 6 },
+      {
+        y: depth,
+        scale: 1.04,
+        rotateX: -4,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.scene-tunnel',
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+        },
+      }
+    );
+  });
+
+  // Scene 7: Collection Transformation Satellites
+  gsap.utils.toArray('.detail-satellite').forEach((sat, i) => {
+    gsap.to(sat, {
+      y: i % 2 === 0 ? -28 : 28,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.scene-transformation',
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true,
+      },
+    });
+  });
+}
+
+// === app.js ===
+
+let activeCategory = 'all';
+let activeProduct = null;
+let selectedSize = 'L';
+let selectedQty = 1;
+
+const cart = new CartManager(renderCart);
+
+document.addEventListener('DOMContentLoaded', () => {
+  initSpatialExperience();
+  initCustomCursor();
+  renderCategories();
+  renderProducts();
+  renderCart();
+  bindEvents();
+});
+
+function renderCategories() {
+  const grid = document.getElementById('categories-grid');
+  if (!grid) return;
+
+  grid.innerHTML = CATEGORIES.map(
+    (cat) => `
+    <a href="#collection" class="category-card" data-category-jump="${cat.id}" data-cursor="view">
+      <img src="${cat.image}" alt="BLACK ${cat.name}" loading="lazy" />
+      <div class="category-card-overlay">
+        <span class="eyebrow">${cat.subtitle}</span>
+        <h3 class="category-card-title">${cat.name}</h3>
+        <span class="category-card-count">Explore Collection →</span>
+      </div>
+    </a>
+  `
+  ).join('');
+}
+
+function renderProducts() {
+  const grid = document.getElementById('product-grid');
+  if (!grid) return;
+
+  const filtered =
+    activeCategory === 'all'
+      ? PRODUCTS
+      : PRODUCTS.filter((p) => p.category === activeCategory);
+
+  grid.innerHTML = filtered
+    .map(
+      (product) => `
+    <article class="product-card" data-product-id="${product.id}">
+      <div class="product-media" data-open-pdp="${product.id}" data-cursor="view">
+        <img src="${product.images[0]}" alt="${product.name}" loading="lazy" />
+      </div>
+      <div class="product-body">
+        <span class="product-cat">${product.categoryLabel}</span>
+        <h3 class="product-title">${product.name}</h3>
+        <p class="product-price">${product.priceDisplay}</p>
+        <div class="product-actions">
+          <button class="btn-card" data-quick-add="${product.id}">Add to Bag</button>
+          <button class="btn-card" data-open-pdp="${product.id}">Details</button>
+        </div>
+      </div>
+    </article>
+  `
+    )
+    .join('');
+}
+
+function renderCart() {
+  const countEl = document.getElementById('bag-count');
+  const itemsEl = document.getElementById('cart-items');
+  const subtotalEl = document.getElementById('cart-subtotal');
+
+  if (countEl) countEl.textContent = cart.getTotalCount();
+  if (subtotalEl) subtotalEl.textContent = cart.getSubtotal();
+  if (!itemsEl) return;
+
+  if (cart.items.length === 0) {
+    itemsEl.innerHTML = `
+      <p class="eyebrow" style="color: var(--text-muted); margin-top: 2rem;">
+        Your bag is empty.
+      </p>
+    `;
+    return;
+  }
+
+  itemsEl.innerHTML = cart.items
+    .map(
+      (item) => `
+    <div class="cart-item">
+      <img src="${item.image}" alt="${item.name}" />
+      <div>
+        <div class="product-title" style="font-size: 0.85rem;">${item.name}</div>
+        <div class="product-cat" style="margin-top: 0.2rem;">Size: ${item.size}</div>
+        <div class="product-price" style="font-size: 0.78rem; margin-top: 0.2rem;">${item.priceDisplay}</div>
+        <div class="cart-qty">
+          <button data-qty-delta="-1" data-id="${item.id}" data-size="${item.size}" aria-label="Decrease quantity">-</button>
+          <span>${item.qty}</span>
+          <button data-qty-delta="1" data-id="${item.id}" data-size="${item.size}" aria-label="Increase quantity">+</button>
+        </div>
+        <button data-remove-item data-id="${item.id}" data-size="${item.size}" style="margin-left: 0.75rem; font-size: 0.7rem; color: var(--text-muted); text-decoration: underline;">
+          Remove
+        </button>
+      </div>
+    </div>
+  `
+    )
+    .join('');
+}
+
+function openPDP(productId) {
+  const product = PRODUCTS.find((p) => p.id === productId);
+  if (!product) return;
+
+  activeProduct = product;
+  selectedSize = product.sizes[0] || 'L';
+  selectedQty = 1;
+
+  const modal = document.getElementById('pdp-modal');
+  const mainImg = document.getElementById('pdp-main-img');
+  const thumbs = document.getElementById('pdp-thumbs');
+  const title = document.getElementById('pdp-title');
+  const price = document.getElementById('pdp-price');
+  const desc = document.getElementById('pdp-desc');
+  const fabric = document.getElementById('pdp-fabric');
+  const sizesWrap = document.getElementById('pdp-sizes');
+  const qtyEl = document.getElementById('pdp-qty');
+
+  mainImg.src = product.images[0];
+  mainImg.alt = product.name;
+  title.textContent = product.name;
+  price.textContent = product.priceDisplay;
+  desc.textContent = product.description;
+  fabric.textContent = product.fabric;
+  qtyEl.textContent = selectedQty;
+
+  thumbs.innerHTML = product.images
+    .map(
+      (img, idx) => `
+    <img src="${img}" alt="${product.name} view ${idx + 1}" class="pdp-thumb ${idx === 0 ? 'is-active' : ''}" data-pdp-thumb="${img}" />
+  `
+    )
+    .join('');
+
+  sizesWrap.innerHTML = product.sizes
+    .map(
+      (size) => `
+    <button class="size-btn ${size === selectedSize ? 'is-active' : ''}" data-pdp-size="${size}">${size}</button>
+  `
+    )
+    .join('');
+
+  modal.classList.add('is-open');
+}
+
+function bindEvents() {
+  const cartDrawer = document.getElementById('cart-drawer');
+  const pdpModal = document.getElementById('pdp-modal');
+
+  document.getElementById('bag-trigger')?.addEventListener('click', () => {
+    cartDrawer.classList.add('is-open');
+  });
+
+  document.getElementById('cart-close')?.addEventListener('click', () => {
+    cartDrawer.classList.remove('is-open');
+  });
+
+  document.getElementById('pdp-close')?.addEventListener('click', () => {
+    pdpModal.classList.remove('is-open');
+  });
+
+  // Filter tabs
+  document.querySelectorAll('.filter-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.filter-tab').forEach((t) => t.classList.remove('is-active'));
+      tab.classList.add('is-active');
+      activeCategory = tab.getAttribute('data-filter');
+      renderProducts();
+    });
+  });
+
+  // Delegated clicks
+  document.addEventListener('click', (e) => {
+    const catJump = e.target.closest('[data-category-jump]');
+    if (catJump) {
+      const cat = catJump.getAttribute('data-category-jump');
+      activeCategory = cat;
+      document.querySelectorAll('.filter-tab').forEach((t) => {
+        t.classList.toggle('is-active', t.getAttribute('data-filter') === cat);
+      });
+      renderProducts();
+    }
+
+    const openPdpBtn = e.target.closest('[data-open-pdp]');
+    if (openPdpBtn) {
+      openPDP(openPdpBtn.getAttribute('data-open-pdp'));
+    }
+
+    const quickAddBtn = e.target.closest('[data-quick-add]');
+    if (quickAddBtn) {
+      const prod = PRODUCTS.find((p) => p.id === quickAddBtn.getAttribute('data-quick-add'));
+      if (prod) {
+        cart.addItem(prod, prod.sizes[0] || 'L', 1);
+        cartDrawer.classList.add('is-open');
+      }
+    }
+
+    const thumb = e.target.closest('[data-pdp-thumb]');
+    if (thumb) {
+      document.getElementById('pdp-main-img').src = thumb.getAttribute('data-pdp-thumb');
+      document.querySelectorAll('.pdp-thumb').forEach((t) => t.classList.remove('is-active'));
+      thumb.classList.add('is-active');
+    }
+
+    const sizeBtn = e.target.closest('[data-pdp-size]');
+    if (sizeBtn) {
+      selectedSize = sizeBtn.getAttribute('data-pdp-size');
+      document.querySelectorAll('.size-btn').forEach((b) => b.classList.remove('is-active'));
+      sizeBtn.classList.add('is-active');
+    }
+
+    const qtyDelta = e.target.closest('[data-qty-delta]');
+    if (qtyDelta) {
+      cart.updateQty(
+        qtyDelta.getAttribute('data-id'),
+        qtyDelta.getAttribute('data-size'),
+        Number(qtyDelta.getAttribute('data-qty-delta'))
+      );
+    }
+
+    const removeBtn = e.target.closest('[data-remove-item]');
+    if (removeBtn) {
+      cart.removeItem(
+        removeBtn.getAttribute('data-id'),
+        removeBtn.getAttribute('data-size')
+      );
+    }
+  });
+
+  // PDP Qty & Add
+  document.getElementById('pdp-qty-minus')?.addEventListener('click', () => {
+    if (selectedQty > 1) {
+      selectedQty -= 1;
+      document.getElementById('pdp-qty').textContent = selectedQty;
+    }
+  });
+
+  document.getElementById('pdp-qty-plus')?.addEventListener('click', () => {
+    selectedQty += 1;
+    document.getElementById('pdp-qty').textContent = selectedQty;
+  });
+
+  document.getElementById('pdp-add-btn')?.addEventListener('click', () => {
+    if (!activeProduct) return;
+    cart.addItem(activeProduct, selectedSize, selectedQty);
+    pdpModal.classList.remove('is-open');
+    cartDrawer.classList.add('is-open');
+  });
+
+  // Newsletter
+  document.getElementById('newsletter-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = e.target.querySelector('input');
+    if (input && input.value.trim()) {
+      input.value = '';
+      input.placeholder = 'SUBSCRIBED — OWN THE NIGHT.';
+    }
+  });
+}
+
+// === video ===
+(() => {
+  const video = document.getElementById('hero-video');
+  const overlay = document.getElementById('intro-overlay');
+  if (!video) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    video.removeAttribute('autoplay');
+    video.pause();
+    return;
+  }
+  // Start the hero film from the beginning once the intro closes
+  if (overlay) {
+    new MutationObserver((_, observer) => {
+      if (!overlay.classList.contains('is-hidden')) return;
+      video.currentTime = 0;
+      video.play().catch(() => {});
+      observer.disconnect();
+    }).observe(overlay, { attributes: true, attributeFilter: ['class'] });
+  }
+})();
+</script>
+<button id="autoplay-btn" class="autoplay-btn" type="button" aria-pressed="false">▶ Auto play</button>
+<script>
+// === scroll film: eased frames ===
+(() => {
+  const sec = document.getElementById('film'), c = document.getElementById('film-canvas');
+  const ctx = c.getContext('2d'), n = +sec.dataset.frames, imgs = [];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 0, shown = -1;
+  if (!still) sec.classList.add('is-live');
+  new IntersectionObserver((e, o) => {
+    if (!e[0].isIntersecting) return;
+    for (let i = 0; i < n; i++) {
+      if (still && i !== n - 1) continue;
+      imgs[i] = new Image();
+      imgs[i].src = `assets/frames/${String(i + 1).padStart(3, '0')}.webp`;
+    }
+    o.disconnect();
+  }, { rootMargin: '250% 0px' }).observe(sec);
+  (function tick() {
+    const r = sec.getBoundingClientRect();
+    const target = still ? 1 : Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+    cur += (target - cur) * 0.14;
+    if (Math.abs(target - cur) < 0.0005) cur = target;
+    const i = Math.round(cur * (n - 1)), im = imgs[i];
+    if (im && im.complete && im.naturalWidth && i !== shown) { ctx.drawImage(im, 0, 0, c.width, c.height); shown = i; }
+    sec.style.setProperty('--p', cur.toFixed(4));
+    requestAnimationFrame(tick);
+  })();
+})();
+
+// === auto play the whole page ===
+(() => {
+  const btn = document.getElementById('autoplay-btn'), film = document.getElementById('film');
+  let id = 0, last = 0, y = 0;
+  const max = () => document.documentElement.scrollHeight - innerHeight;
+  const stop = () => {
+    cancelAnimationFrame(id); id = 0;
+    document.documentElement.style.scrollBehavior = '';
+    btn.textContent = '▶ Auto play'; btn.setAttribute('aria-pressed', 'false');
+  };
+  const step = (t) => {
+    const dt = Math.min(0.05, (t - last) / 1000 || 0); last = t;
+    const r = film.getBoundingClientRect();
+    const inFilm = r.top <= 0 && r.bottom > innerHeight;
+    y += dt * (inFilm ? (r.height - innerHeight) / 11 : Math.max(110, innerHeight * 0.18));
+    scrollTo(0, y);
+    if (y >= max()) return stop();
+    id = requestAnimationFrame(step);
+  };
+  btn.addEventListener('click', () => {
+    if (id) return stop();
+    document.getElementById('intro-overlay')?.classList.add('is-hidden');
+    document.documentElement.style.scrollBehavior = 'auto';
+    y = scrollY >= max() - 2 ? 0 : scrollY; last = performance.now();
+    btn.textContent = '❚❚ Pause'; btn.setAttribute('aria-pressed', 'true');
+    id = requestAnimationFrame(step);
+  });
+  // any manual input hands control back to the visitor
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((type) =>
+    addEventListener(type, (e) => { if (id && (type === 'wheel' || !btn.contains(e.target))) stop(); }, { passive: true }));
+})();
+</script>
+</body>
+</html>

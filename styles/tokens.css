@@ -1,0 +1,41 @@
+:root {
+  /* Core Palette */
+  --bg-void: #050505;
+  --bg-charcoal: #111114;
+  --bg-elevated: #18181c;
+  --bg-glass: rgba(14, 14, 17, 0.72);
+
+  /* Text & Silver */
+  --text-primary: #f5f5f7;
+  --text-secondary: #9a9da6;
+  --text-muted: #5c5f66;
+  --silver: #c8ccd4;
+  --silver-dim: rgba(200, 204, 212, 0.16);
+
+  /* Subtle Lime-Green Accent */
+  --accent-lime: #b8ff29;
+  --accent-lime-dim: rgba(184, 255, 41, 0.14);
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  /* Typography */
+  --font-display: 'Bebas Neue', Impact, sans-serif;
+  --font-editorial: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Motion */
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-sharp: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Z-index */
+  --z-base: 1;
+  --z-spatial: 10;
+  --z-hud: 40;
+  --z-header: 60;
+  --z-drawer: 80;
+  --z-modal: 90;
+  --z-intro: 100;
+  --z-cursor: 120;
+}

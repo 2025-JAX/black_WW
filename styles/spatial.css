@@ -1,0 +1,685 @@
+/* =========================================================
+   SPATIAL FASHION JOURNEY — 3D SCENES & CAMERA ARCHITECTURE
+   ========================================================= */
+
+/* Scene 1: The Entrance */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-intro);
+  background: var(--bg-void);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  perspective: 1200px;
+}
+
+.intro-overlay.is-hidden {
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s var(--ease-cinematic), visibility 0.8s;
+}
+
+.intro-silver-light {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(220, 226, 235, 0.38) 0%, rgba(200, 204, 212, 0.08) 45%, transparent 72%);
+  filter: blur(18px);
+  transform: scale(0.2);
+  opacity: 0;
+}
+
+.intro-logo-wrap {
+  position: relative;
+  text-align: center;
+  transform-style: preserve-3d;
+  opacity: 0;
+  transform: scale(0.82) translateZ(-120px);
+}
+
+.intro-logo {
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 15vw, 13rem);
+  letter-spacing: 0.14em;
+  color: var(--text-primary);
+  line-height: 0.9;
+  text-shadow: 0 0 60px rgba(200, 204, 212, 0.25);
+}
+
+.intro-tagline {
+  margin-top: 1rem;
+  font-family: var(--font-editorial);
+  font-size: 0.72rem;
+  letter-spacing: 0.38em;
+  color: var(--silver);
+  text-transform: uppercase;
+}
+
+.skip-intro-btn {
+  position: absolute;
+  bottom: 2.5rem;
+  right: 2.5rem;
+  padding: 0.65rem 1.25rem;
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-editorial);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--silver);
+  background: rgba(5, 5, 5, 0.6);
+  backdrop-filter: blur(8px);
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.skip-intro-btn:hover {
+  color: var(--accent-lime);
+  border-color: var(--accent-lime);
+}
+
+/* WebGL Atmospheric Canvas */
+#spatial-bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+/* Scene 2: Full-Screen Fashion-Film Hero */
+.scene-hero {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(2rem, 5vw, 5rem);
+  overflow: hidden;
+  z-index: var(--z-spatial);
+}
+
+.hero-media-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--bg-void);
+}
+
+.hero-film-frame {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: contrast(1.06) brightness(0.76);
+  animation: kenBurnsHero 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes kenBurnsHero {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(5, 5, 5, 0.55) 0%, rgba(5, 5, 5, 0.15) 45%, rgba(5, 5, 5, 0.92) 100%),
+    radial-gradient(circle at 65% 35%, transparent 20%, rgba(5, 5, 5, 0.65) 100%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 960px;
+  width: 100%;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(4.8rem, 14vw, 12.5rem);
+  line-height: 0.85;
+  letter-spacing: 0.03em;
+  color: var(--text-primary);
+  margin-bottom: 1.25rem;
+}
+
+.hero-statement {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.1rem, 2.3vw, 1.85rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--silver);
+  margin-bottom: 2.25rem;
+  max-width: 34rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.hero-scroll-cue {
+  position: absolute;
+  right: clamp(1.5rem, 4vw, 4rem);
+  bottom: clamp(2rem, 5vw, 5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-editorial);
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.hero-scroll-line {
+  width: 1px;
+  height: 52px;
+  background: linear-gradient(180deg, var(--accent-lime), transparent);
+}
+
+/* Scene 3: Dimensional Transition */
+.scene-dimensional {
+  position: relative;
+  min-height: 115vh;
+  padding: clamp(4rem, 8vw, 8rem) clamp(1.5rem, 5vw, 5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  perspective: 1400px;
+  overflow: hidden;
+  z-index: var(--z-spatial);
+}
+
+.dimensional-header {
+  max-width: 680px;
+  margin-bottom: 3.5rem;
+}
+
+.dimensional-heading {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 6.2rem);
+  line-height: 0.92;
+  margin-top: 0.75rem;
+}
+
+.dimensional-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  transform-style: preserve-3d;
+}
+
+.arch-panel {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: var(--bg-charcoal);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.arch-panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-cinematic), filter 0.6s;
+  filter: grayscale(18%) contrast(1.05);
+}
+
+.arch-panel:hover img {
+  transform: scale(1.06);
+  filter: grayscale(0%) contrast(1.08);
+}
+
+.arch-panel-meta {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1.5rem;
+  background: linear-gradient(180deg, transparent, rgba(5, 5, 5, 0.92));
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.arch-panel-title {
+  font-family: var(--font-editorial);
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Scene 4: The Fashion Tunnel */
+.scene-tunnel {
+  position: relative;
+  min-height: 130vh;
+  padding: clamp(4rem, 8vw, 8rem) clamp(1.5rem, 5vw, 5rem);
+  perspective: 1100px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: var(--z-spatial);
+}
+
+.tunnel-intro {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.tunnel-corridor {
+  position: relative;
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+  transform-style: preserve-3d;
+}
+
+.tunnel-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-charcoal);
+  will-change: transform, opacity;
+}
+
+.tunnel-frame--1 { grid-column: 1 / 6; aspect-ratio: 4 / 5; }
+.tunnel-frame--2 { grid-column: 7 / 13; aspect-ratio: 16 / 10; margin-top: 4rem; }
+.tunnel-frame--3 { grid-column: 2 / 7; aspect-ratio: 1 / 1; margin-top: -2rem; }
+.tunnel-frame--4 { grid-column: 8 / 12; aspect-ratio: 3 / 4; margin-top: 1.5rem; }
+
+.tunnel-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Scene 5: Brand Statement */
+.scene-statement {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(4rem, 8vw, 8rem) clamp(1.5rem, 5vw, 5rem);
+  overflow: hidden;
+  z-index: var(--z-spatial);
+}
+
+.statement-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.34;
+}
+
+.statement-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(40%) contrast(1.15);
+}
+
+.statement-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 1100px;
+}
+
+.statement-display {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 12vw, 11rem);
+  line-height: 0.88;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+}
+
+.statement-sub {
+  margin-top: 1.5rem;
+  font-family: var(--font-editorial);
+  font-size: 0.85rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent-lime);
+}
+
+/* Scene 6: Signature Jacket Handoff Campaign */
+.scene-handoff {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: clamp(3rem, 6vw, 6rem);
+  overflow: hidden;
+  z-index: var(--z-spatial);
+}
+
+.handoff-media {
+  position: absolute;
+  inset: 0;
+}
+
+.handoff-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.68) contrast(1.08);
+  animation: handoffPan 20s ease-in-out infinite alternate;
+}
+
+@keyframes handoffPan {
+  0% { transform: scale(1.02) translateX(0); }
+  100% { transform: scale(1.09) translateX(-2%); }
+}
+
+.handoff-overlay {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  padding: 2.5rem;
+  background: rgba(5, 5, 5, 0.52);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+}
+
+.handoff-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 7.5vw, 6.5rem);
+  line-height: 0.9;
+  margin: 0.75rem 0 1.5rem;
+}
+
+/* Scene 7: Collection Transformation (Rotating Jacket + Detail Satellites) */
+.scene-transformation {
+  position: relative;
+  min-height: 105vh;
+  padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 5rem);
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3rem;
+  align-items: center;
+  z-index: var(--z-spatial);
+}
+
+.transform-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 540px;
+  perspective: 1200px;
+}
+
+.transform-core {
+  position: relative;
+  width: min(440px, 82vw);
+  aspect-ratio: 3 / 4;
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+  box-shadow: 0 35px 90px rgba(0, 0, 0, 0.85);
+  transform-style: preserve-3d;
+}
+
+.transform-core img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-satellite {
+  position: absolute;
+  width: 132px;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-charcoal);
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75);
+}
+
+.detail-satellite img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-satellite--zip { top: 4%; left: 2%; }
+.detail-satellite--knit { bottom: 8%; left: 4%; }
+.detail-satellite--fleece { top: 18%; right: 0; }
+
+.detail-satellite-label {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  padding: 0.35rem 0.5rem;
+  background: rgba(5, 5, 5, 0.82);
+  font-family: var(--font-editorial);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+/* Scene 8: Interactive Category Discovery */
+.scene-categories {
+  position: relative;
+  padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 5rem);
+  z-index: var(--z-spatial);
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+  perspective: 1200px;
+}
+
+.category-card {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-charcoal);
+  transition: transform 0.55s var(--ease-cinematic), border-color 0.4s;
+  transform-style: preserve-3d;
+}
+
+.category-card:hover {
+  transform: translateY(-10px) rotateX(3deg) rotateY(-3deg);
+  border-color: var(--accent-lime);
+}
+
+.category-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-cinematic), filter 0.5s;
+}
+
+.category-card:hover img {
+  transform: scale(1.08);
+  filter: brightness(0.75);
+}
+
+.category-card-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(180deg, transparent 45%, rgba(5, 5, 5, 0.94) 100%);
+}
+
+.category-card-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  line-height: 0.95;
+}
+
+.category-card-count {
+  font-family: var(--font-editorial);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-lime);
+  margin-top: 0.4rem;
+}
+
+@media (max-width: 1024px) {
+  .dimensional-stage {
+    grid-template-columns: 1fr;
+  }
+  .scene-transformation {
+    grid-template-columns: 1fr;
+  }
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .tunnel-corridor {
+    display: flex;
+    flex-direction: column;
+  }
+  .tunnel-frame--2,
+  .tunnel-frame--3,
+  .tunnel-frame--4 {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .categories-grid {
+    grid-template-columns: 1fr;
+  }
+  .detail-satellite {
+    width: 96px;
+  }
+}
+
+/* Hero video: the film has its own camera movement */
+.hero-film-video {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-position: center;
+  animation: none;
+  filter: contrast(1.04) brightness(0.92);
+}
+
+/* Small brand film block */
+.scene-film {
+  position: relative;
+  z-index: var(--z-spatial);
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+.film-heading {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.film-player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 1px solid var(--border-subtle);
+}
+
+/* Scroll film */
+body { overflow-x: clip; }
+.film-scroll { position: relative; height: 320vh; z-index: var(--z-spatial); background: #000; }
+.film-pin { position: sticky; top: 0; height: 100vh; display: grid; place-items: center; }
+#film-canvas { width: min(100%, 177vh); height: auto; }
+.film-bar { position: absolute; bottom: 2rem; left: 30%; right: 30%; height: 2px; background: var(--silver-dim); }
+.film-bar i { display: block; height: 100%; background: var(--accent-lime); transform: scaleX(0); transform-origin: left; }
+@media (prefers-reduced-motion: reduce) { .film-scroll { height: 100vh; } }
+
+/* Editorial collage */
+.scene-tunnel .tunnel-corridor { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(.75rem, 2vw, 1.5rem); align-items: start; height: auto; min-height: 0; max-width: 1200px; margin: 0 auto; }
+.scene-tunnel .tunnel-frame { position: relative; inset: auto; width: auto; height: auto; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; }
+.tunnel-frame img { width: 100%; height: 100%; object-fit: cover; }
+.scene-tunnel .tunnel-frame--1 { grid-column: 1 / 6; grid-row: 1; }
+.scene-tunnel .tunnel-frame--2 { grid-column: 6 / 13; grid-row: 1; aspect-ratio: 3 / 2; margin-top: 12%; }
+.scene-tunnel .tunnel-frame--3 { grid-column: 3 / 7; grid-row: 2; }
+.scene-tunnel .tunnel-frame--4 { grid-column: 8 / 12; grid-row: 2; margin-top: -18%; }
+@media (max-width: 700px) {
+  .scene-tunnel .tunnel-frame--1 { grid-column: 1 / 11; }
+  .scene-tunnel .tunnel-frame--2 { grid-column: 3 / 13; grid-row: 2; margin-top: 0; }
+  .scene-tunnel .tunnel-frame--3 { grid-column: 1 / 8; grid-row: 3; }
+  .scene-tunnel .tunnel-frame--4 { grid-column: 6 / 13; grid-row: 4; margin-top: -10%; }
+}
+
+/* FAQ */
+.scene-faq { position: relative; z-index: var(--z-spatial); max-width: 820px; margin: 0 auto; padding: 6rem 1.5rem; }
+.scene-faq h2 { margin-bottom: 2rem; }
+.scene-faq details { border-bottom: 1px solid var(--border-strong); padding: 1.2rem 0; }
+.scene-faq summary { cursor: pointer; font-family: var(--font-editorial); font-size: 1.1rem; }
+.scene-faq p { color: var(--silver); margin-top: .75rem; }
+
+/* Footer reel */
+.footer-reel { overflow: hidden; margin-bottom: 3rem; }
+.footer-track { display: flex; width: max-content; animation: reel 40s linear infinite; }
+.footer-track img { width: clamp(130px, 16vw, 230px); aspect-ratio: 3 / 4; object-fit: cover; margin-right: .75rem; filter: grayscale(1) brightness(.7); transition: filter .4s; }
+.footer-track img:hover { filter: none; }
+.footer-reel:hover .footer-track { animation-play-state: paused; }
+@keyframes reel { to { transform: translateX(-50%); } }
+.footer-line { font-family: var(--font-display); font-size: clamp(2.8rem, 8vw, 7rem); line-height: .95; margin-bottom: 3rem; }
+@media (prefers-reduced-motion: reduce) { .footer-track { animation: none; } }
+
+.footer-founder{text-align:center;color:var(--silver);margin-bottom:3rem}.footer-founder strong{color:var(--accent-lime)}
+/* Categories: 2 x 2 editorial grid so names never clip */
+main .categories-grid{display:grid;grid-template-columns:7fr 5fr;gap:1rem}
+main .categories-grid .category-card{grid-column:auto;grid-row:auto;height:460px;min-width:0}
+main .categories-grid .category-card:nth-child(4n+2),main .categories-grid .category-card:nth-child(4n+3){height:460px}
+main .categories-grid .category-card:nth-child(3){order:4}
+main .categories-grid .category-card:nth-child(4){order:3}
+@media (max-width:700px){main .categories-grid{grid-template-columns:1fr}main .categories-grid .category-card{height:380px}}
+.footer-founder{text-align:left}
+main .categories-grid .category-card{width:100%;aspect-ratio:auto;max-width:none}
+
+/* Film: arch window that opens with scroll */
+#film{height:420vh}
+#film .film-pin{overflow:hidden}
+#film .film-pin::before{content:"BLACK";position:absolute;left:0;right:0;text-align:center;font:400 36vw/1 var(--font-display);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22)}
+#film-canvas{position:relative;width:100vw;height:100vh;object-fit:cover}
+#film.is-live{--o:clamp(0,calc(var(--p,0)*4),1)}
+#film.is-live #film-canvas{clip-path:inset(calc((1 - var(--o))*16%) calc((1 - var(--o))*34%) round calc((1 - var(--o))*40vw) calc((1 - var(--o))*40vw) 0 0)}
+.film-cap{display:none;position:absolute;left:6vw;bottom:14vh;max-width:9ch;font:400 clamp(2.6rem,6vw,5.5rem)/.95 var(--font-display);text-shadow:0 2px 24px #000;pointer-events:none}
+.is-live .film-cap{display:block;opacity:clamp(0,min(calc((var(--p,0) - var(--a))*20),calc((var(--b) - var(--p,0))*20)),1);translate:0 calc((var(--b) - var(--p,0))*60px)}
+@media (max-width:700px){
+#film-canvas{width:100vw;height:auto;aspect-ratio:16/9;object-fit:contain}
+#film.is-live #film-canvas{clip-path:inset(0 calc((1 - var(--o))*28%) round calc((1 - var(--o))*30vw) calc((1 - var(--o))*30vw) 0 0)}
+.film-cap{left:0;right:0;max-width:none;text-align:center}}
+
+.autoplay-btn{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:110;padding:.8rem 1.2rem;background:var(--accent-lime);color:#000;border:0;border-radius:99px;font:600 .85rem var(--font-editorial);cursor:pointer}
+.autoplay-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hero-scroll-cue{display:none}
+body:has(.autoplay-btn:hover) .custom-cursor{display:none}body .autoplay-btn:hover{cursor:pointer!important}
